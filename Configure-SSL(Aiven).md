@@ -3,7 +3,7 @@ To configure a connection to an SSL cluster, open Insulator and click on the `Ad
 ![Cluster list view](Images/ConfigureSSL/ClusterList.png)
 
 A configuration window for the new cluster will open.
-Fill  `Cluster name` and `Endpoint (url:port)` as showed in the figure below, and select the `Use SSL (Aiven)` checkbox.
+Fill  `Cluster name` and `Endpoint (url:port)` as showed in the figure below, and tick the `Use SSL (Aiven)` checkbox.
 
 ![New cluster view](Images/ConfigureSSL/NewCluster.png)
 
@@ -13,11 +13,11 @@ Click `Save` when you are happy with the configuration.
 
 # Configure for Aiven cluster
 
-If you don't have a keystore and a truststore file (e.g. if you use Aiven Kafka cluster), dowload `Access key`, `Access certificate` and `CA Certificate` from the Aiven console and rename, respectively, as `service.key`, `service.cert` and `ca.pem`.
+If you don't have a keystore and a truststore file (e.g. if you use Aiven Kafka cluster), download `Access key`, `Access certificate` and `CA Certificate` from the Aiven console and rename, respectively, as `service.key`, `service.cert` and `ca.pem`.
 
 ![Aiven kafka service](Images/ConfigureSSL/ServicesAiven.png)
 
-Then, open a terminal windows and navigate to the folder containing the files you saved in the previous steps. and run the following commands:
+Then, open a terminal window and navigate to the folder containing the files you saved in the previous steps. and run the following commands:
 
 ```bash
 openssl pkcs12 -export -inkey service.key -in service.cert -out client.keystore.p12 -name service_key
